@@ -1,0 +1,77 @@
+<script>
+// ES6_1 
+
+
+let cafeName = "DK Cafe";
+const owner = "Dinesh";
+
+
+console.log(`Welcome to ${cafeName}, owned by ${owner}`);
+
+
+function greetCustomer(customerName = "kumar") {
+  return `Hello ${customerName}, welcome to ${cafeName}!`;
+}
+
+console.log(greetCustomer("Kumar"));
+
+
+
+// ES6_2 
+
+
+const menu = ["Tea", "Coffee", "Juice"];
+const [item1, item2, item3] = menu;
+
+console.log("First Item:", item1);
+
+const cafe = {
+  name: "DK Cafe",
+  location: "chennai"
+};
+
+
+const { name: cafeTitle, location: cafeLocation } = cafe;
+
+console.log("Cafe Name:", cafeTitle);
+console.log("Location:", cafeLocation);
+
+const newMenu = [...menu];
+newMenu.push("Snacks");
+
+console.log("Original Menu:", menu);
+console.log("New Menu:", newMenu);
+
+
+function orderItems(...items) {
+  return `Ordered Items: ${items.join(", ")}`;
+}
+
+console.log(orderItems("Tea", "Coffee", "Juice"));
+
+
+//ES6_3 
+
+
+const add = (a, b) => a + b;
+console.log("Addition:", add(10, 5));
+
+const name = userName => `Hi ${userName}`;
+console.log(name("Dinesh"));
+
+class Cafe {
+  constructor(name, place) {
+    this.name = name;
+    this.place = place;
+  }
+
+  display() {
+    console.log(`Cafe: ${this.name}, Location: ${this.place}`);
+  }
+}
+
+
+const myCafe = new Cafe("DK Cafe", "chennai");
+myCafe.display();
+
+</script>
