@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Dk cafe order</h2>
+    <p id="output"></p>
+<script>
+    document.getElementById("output").innerHTML+="1.Customer see the menu<br>";
+    document.getElementById("output").innerHTML+="2.Customer order pizza<br>";
+    document.getElementById("output").innerHTML+="3.Order conformed<br>";
+
+
+    setTimeout(function(){
+            document.getElementById("output").innerHTML+="Order processing<br>";
+        
+    },2000);
+  let count=1;
+let counter=setInterval(function(){
+    document.getElementById("output").innerHTML+="Waiting time:"+count+"min<br>";
+count++;
+if(count>5){
+    clearInterval(counter);
+    document.getElementById("output").innerHTML+="Order completed<br>";
+}
+},1000);
+</script>
+
+</body>
+</html>

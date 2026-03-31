@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DK Cafe</title>
+</head>
+<body>
+
+    <h1 > DK Cafe</h1>
+    <p>Welcome to DK Cafe, Enjoy the  coffee and snacks.</p>
+
+   
+    <input type="text" id="Item" placeholder="Search Item...">
+    <p id="Text"></p>
+
+
+    <button id="orderBtn">Place Order</button>
+
+    <h3> Customer Order</h3>
+    <form id="orderForm">
+        <input type="text" id="customerName" placeholder="Enter your name" required>
+        <input type="text" id="foodItem" placeholder="Enter food item" required>
+        <button type="submit">Submit Order</button>
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+       
+        let search = document.getElementById("Item");
+        let Text = document.getElementById("Text");
+
+        search.addEventListener("input", function() {
+            Text.textContent = "Searching for: " + search.value;
+        });
+
+        let orderBtn = document.getElementById("orderBtn");
+
+        orderBtn.addEventListener("click", function() {
+            alert("order is ready for 5min");
+        });
+
+        let form = document.getElementById("orderForm");
+        let result = document.getElementById("result");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("customerName").value;
+            let item = document.getElementById("foodItem").value;
+
+            result.textContent = "Order placed by " + name + " for " + item ;
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>   
+     body { 
+      font-family: 'Times New Roman', Times, serif; 
+      padding: 10px; 
+    } 
+    button { 
+      margin: 5px; 
+      padding: 12px; 
+    } 
+    #output { 
+    
+      font-weight: bold; 
+    } </style>
+</head>
+<body>
+    <h2>DK CAFE</h2>
+     
+            <p><strong>Menu for lunch:</strong> <span id="orderitem"></span></p>  
+     
+      <button onclick="removeLast()">pop</button><br><br>
+      <button onclick="addToEnd()">push</button> <br><br>
+  <button onclick="removeFirst()">shift</button> <br><br>
+  <button onclick="addToStart()"> unshift</button> <br><br>
+            <div id="output"></div>
+      
+    <script>
+
+        let food=["Briyani","Fried Rice","Noodles"];
+
+
+ function updateDisplay() { 
+      document.getElementById("orderitem").innerText = food; 
+    }    
+ 
+
+
+
+  function removeLast() { 
+      let removed = food.pop(); 
+      document.getElementById("output").innerText = "pop(): Removed " + removed; 
+      updateDisplay(); 
+    } 
+    function addToEnd() { 
+      food.push("Parotta"); 
+      document.getElementById("output").innerText = "push(): Added parotta"; 
+      updateDisplay(); 
+    }
+     function removeFirst() { 
+      let removed = food.shift(); 
+      document.getElementById("output").innerText = "shift(): Removed " + removed; 
+      updateDisplay(); 
+    } 
+  function addToStart() { 
+      food.unshift("chappathi"); 
+      document.getElementById("output").innerText = "unshift(): Added chappathi"; 
+      updateDisplay(); 
+    } 
+ updateDisplay(); 
+</script>
+
+
+<button onclick="Menu()"> Menu</button>
+
+<p id="output"></p>
+
+<script>
+function Menu() {
+    let menu = ["Coffee ", "Tea ", "Burger ", "Pizza "];
+    let result = "";
+
+    for (let dk = 0; dk < menu.length; dk++) {
+        result += menu[dk] +"<br>";
+    }
+
+    document.getElementById("output").innerHTML = result;
+}
+</script>
+</body>
+</html>
